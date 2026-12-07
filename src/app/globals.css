@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-jasmine: #fffdf8;
+  --color-petal: #fbf3e4;
+  --color-petal-deep: #f5e8cf;
+  --color-leaf: #17402b;
+  --color-leaf-soft: #e4eee6;
+  --color-ink: #1c2a22;
+  --color-muted: #66756b;
+  --color-line: #ebe3d2;
+  --color-marigold: #f2a20c;
+  --color-marigold-soft: #fdf0d2;
+  --color-kumkum: #b0173e;
+  --color-maroon: #8a1020;
+  --color-gold: #c9a35a;
+  --color-kumkum-soft: #fbe6eb;
+
+  --font-display: var(--font-yeseva), Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 14px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-jasmine text-ink font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* iOS zooms into inputs below 16px — keep forms at 16px on phones */
+  input, select, textarea {
+    font-size: 16px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-marigold);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-marigold-soft);
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 h-12 text-[15px] font-semibold transition-[transform,background-color,opacity] duration-150 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none select-none;
+}
+@utility btn-primary {
+  @apply btn bg-leaf text-jasmine hover:bg-[#0f2f1f];
+}
+@utility btn-ghost {
+  @apply btn bg-transparent text-leaf ring-1 ring-inset ring-leaf/25 hover:bg-leaf-soft;
+}
+@utility btn-marigold {
+  @apply btn bg-marigold text-ink hover:bg-[#e3960a];
+}
+@utility field {
+  @apply w-full rounded-xl border border-line bg-white px-4 min-h-12 text-ink placeholder:text-muted/70 outline-none transition focus:border-leaf focus:ring-2 focus:ring-leaf/15;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-semibold text-ink;
+}
+@utility chip {
+  @apply inline-flex h-10 shrink-0 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-ink transition active:scale-[0.97];
+  &[data-active="true"] {
+    @apply border-leaf bg-leaf text-jasmine;
+  }
+}
+/* Temple-doorway arch used to frame categories */
+@utility arch {
+  border-radius: 999px 999px 18px 18px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Bottom space so content clears the mobile tab bar / action bar */
+@utility pb-tabbar {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  @media (width >= 64rem) {
+    padding-bottom: 0;
+  }
+}
+
+/* The one orchestrated moment: the thoranam settles as the page opens */
+@keyframes sway {
+  0% { transform: rotate(-5deg); }
+  35% { transform: rotate(3.5deg); }
+  65% { transform: rotate(-1.6deg); }
+  100% { transform: rotate(0deg); }
+}
+.thoranam-drop {
+  transform-origin: top center;
+  animation: sway 2.2s var(--ease-out-soft) both;
+}
+
+@keyframes bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.bump {
+  animation: bump 0.4s var(--ease-out-soft);
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-up {
+  animation: sheet-up 0.28s var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
